@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Plan TIC C1 — Oposición TAI</title>
+
+  <!-- PWA Meta Tags para instalación en móvil -->
+  <meta name="theme-color" content="#4f46e5" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Plan TIC C1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- Manifest incrustado en Data URL -->
+  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Plan%20de%20Estudio%20TIC%20del%20Estado%20(TAI%20C1)%22%2C%22short_name%22%3A%22Plan%20TIC%20C1%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%234f46e5%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Butf8%2C%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20192%20192%27%3E%3Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2742%27%20fill%3D%27%234f46e5%27%2F%3E%3Cpath%20d%3D%27M52%2096l28%2028%2060-60%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%2718%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%20fill%3D%27none%27%2F%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D' />
+
+  <!-- Icono para iOS -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='42' fill='%234f46e5'/><path d='M52 96l28 28 60-60' stroke='%23ffffff' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { overscroll-behavior-y: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(79, 70, 229, 0); }
+    }
+    .today-highlight {
+      animation: pulse-ring 2.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+
+  <div class="min-h-full flex flex-col max-w-2xl mx-auto relative">
+
+    <!-- Cabecera superior fija -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-lg border-b border-slate-200/80 dark:border-slate-800/80 px-4 py-3 pt-safe flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 flex items-center justify-center shadow-sm shadow-indigo-500/30 text-white font-bold text-sm">
+          TIC
+        </div>
+        <div>
+          <h1 class="text-sm font-bold leading-tight tracking-tight text-slate-900 dark:text-white">Plan TIC del Estado</h1>
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">TAI C1 · 17 Semanas · 255 h</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="jumpToToday()" title="Ir a la fecha real de hoy" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70 active:scale-95 transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Hoy
+        </button>
+        <span id="header-progress-pill" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
+          0%
+        </span>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 px-4 pt-4 pb-28">
+
+      <!-- ========================================= -->
+      <!-- PESTAÑA 1: DIARIO (Por defecto)           -->
+      <!-- ========================================= -->
+      <section id="view-diario" class="space-y-3.5">
+        <!-- Banner dinámico del día real (Countdown / HOY / Finalizado) -->
+        <div id="today-banner"></div>
+
+        <!-- Buscador -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="filter-search" type="search" placeholder="Buscar tema, ej: RGPD, EBEP, SQL, OSI..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition" />
+        </div>
+
+        <!-- Filtros compactos -->
+        <div class="grid grid-cols-3 gap-2">
+          <select id="filter-week" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Todas sem.</option>
+          </select>
+          <select id="filter-diff" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Dificultad</option>
+            <option value="Baja">Baja</option>
+            <option value="Media">Media</option>
+            <option value="Alta">Alta</option>
+          </select>
+          <select id="filter-status" class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-2.5 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">Estado</option>
+            <option value="PENDING">Pendientes</option>
+            <option value="DONE">Hechas</option>
+          </select>
+        </div>
+
+        <!-- Contador de resultados y acceso rápido -->
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-0.5">
+          <span id="diario-count">Mostrando 7 sesiones</span>
+          <div class="flex items-center gap-3">
+            <button onclick="showAllWeeks()" class="text-slate-600 dark:text-slate-300 font-medium hover:underline">Ver todas</button>
+            <button onclick="resetFiltersToToday()" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Ir a hoy</button>
+          </div>
+        </div>
+
+        <!-- Lista de tarjetas diarias -->
+        <div id="diario-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- PESTAÑA 2: SEMANAS (17 Semanas)           -->
+      <!-- ========================================= -->
+      <section id="view-semanas" class="hidden space-y-3">
+        <div class="flex items-center justify-between px-0.5 mb-1">
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Seguimiento semanal</h2>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">17 semanas · 15 h/sem</span>
+        </div>
+        <div id="semanas-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- PESTAÑA 3: PROGRESO (Métricas globales)   -->
+      <!-- ========================================= -->
+      <section id="view-progreso" class="hidden space-y-4">
+        <!-- Tarjeta de Progreso Global -->
+        <div class="rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white p-5 shadow-lg shadow-indigo-900/15 relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="flex items-start justify-between mb-3 relative">
+            <div>
+              <p class="text-xs font-medium text-indigo-100 uppercase tracking-wider">Progreso global</p>
+              <h2 class="text-4xl font-extrabold tracking-tight mt-0.5"><span id="global-pct">0</span>%</h2>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-indigo-100">Sesiones</p>
+              <p class="text-base font-bold"><span id="global-done">0</span> / 119</p>
+            </div>
+          </div>
+
+          <div class="w-full bg-white/20 rounded-full h-2.5 overflow-hidden mb-3 relative">
+            <div id="global-bar" class="bg-emerald-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-indigo-100 relative">
+            <span>Horas estudiadas: <strong class="text-white" id="global-hours">0.0</strong> / 255.0 h</span>
+            <span id="global-remaining">119 pendientes</span>
+          </div>
+        </div>
+
+        <!-- Desglose por bloques -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <h3 class="text-base font-bold mb-3">Progreso por bloques</h3>
+          <div id="blocks-progress" class="space-y-3.5"></div>
+        </div>
+
+        <!-- Estadísticas rápidas -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Horas objetivo</p>
+            <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">255.0 h</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">15.0 h / semana</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Ritmo medio</p>
+            <p class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1" id="avg-hours-per-session">0.0 h</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">por sesión hecha</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- PESTAÑA 4: TEMPORIZADOR (Pomodoro)        -->
+      <!-- ========================================= -->
+      <section id="view-timer" class="hidden space-y-4">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 class="text-base font-bold">Temporizador de estudio</h2>
+              <p id="pomo-phase-label" class="text-xs font-medium text-indigo-600 dark:text-indigo-400">Sesión de estudio</p>
+            </div>
+            <span id="pomo-mode-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">25 min</span>
+          </div>
+
+          <!-- Pantalla reloj -->
+          <div class="text-center py-8">
+            <div id="pomo-display" class="text-6xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white">25:00</div>
+          </div>
+
+          <!-- Presets -->
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            <button onclick="setTimerMinutes(25)" class="py-2.5 rounded-xl text-xs font-bold border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 active:scale-95 transition">25 min</button>
+            <button onclick="setTimerMinutes(45)" class="py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 active:scale-95 transition">45 min</button>
+            <button onclick="setTimerMinutes(60)" class="py-2.5 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 active:scale-95 transition">60 min</button>
+          </div>
+
+          <!-- Minutos personalizados -->
+          <div class="flex items-center gap-2 mb-4">
+            <input id="custom-timer-min" type="number" min="1" max="240" placeholder="Minutos personalizados (ej: 90)" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button onclick="applyCustomTimer()" class="px-3.5 py-2 rounded-xl bg-slate-800 dark:bg-slate-700 text-white text-xs font-bold active:scale-95 transition">Fijar</button>
+          </div>
+
+          <!-- Controles -->
+          <div class="grid grid-cols-3 gap-2">
+            <button id="pomo-start" onclick="togglePomo()" class="col-span-2 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm active:scale-[0.98] transition">Iniciar</button>
+            <button onclick="resetPomo()" class="py-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm active:scale-[0.98] transition">Reiniciar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- PESTAÑA 5: AJUSTES (Backup / Tema / PWA)  -->
+      <!-- ========================================= -->
+      <section id="view-ajustes" class="hidden space-y-4">
+        <!-- Tema Claro / Oscuro -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold">Apariencia</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Alternar entre modo claro y oscuro</p>
+          </div>
+          <button id="theme-toggle" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-2 active:scale-95 transition">
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <span class="dark:hidden">Oscuro</span>
+            <span class="hidden dark:inline">Claro</span>
+          </button>
+        </div>
+
+        <!-- Backup / Datos -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <h2 class="text-base font-bold">Copia de seguridad y datos</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Todo tu progreso se guarda automáticamente en el navegador de este dispositivo.</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="exportData()" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Exportar JSON
+            </button>
+            <label class="py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+              Importar JSON
+              <input id="import-file" type="file" accept=".json,application/json" class="hidden" onchange="importData(event)" />
+            </label>
+          </div>
+          <button onclick="openResetModal()" class="w-full py-2.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-100 dark:hover:bg-rose-950/50 transition">
+            Reiniciar todos los datos
+          </button>
+        </div>
+
+        <!-- Tip instalación PWA -->
+        <div class="rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/60 p-4 text-xs text-indigo-900 dark:text-indigo-200">
+          <p class="font-bold mb-1">📲 Cómo instalarla en el móvil (PWA)</p>
+          <p class="leading-relaxed opacity-90">En <strong>Chrome (Android)</strong> pulsa el menú ⋮ → <em>Añadir a pantalla de inicio</em>. En <strong>Safari (iPhone)</strong> pulsa Compartir → <em>Añadir a pantalla de inicio</em>. Funciona a pantalla completa y sin conexión.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Botón flotante "Ir a hoy" en Diario -->
+    <button id="fab-today" onclick="jumpToToday()" class="fixed bottom-20 right-4 z-30 px-3.5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 flex items-center gap-1.5 active:scale-95 transition">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+      Ir a hoy
+    </button>
+
+    <!-- Barra de navegación inferior fija (5 pestañas) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800 pb-safe">
+      <div class="max-w-2xl mx-auto grid grid-cols-5 h-16">
+        <button data-tab="diario" onclick="switchTab('diario')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-indigo-600 dark:text-indigo-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          <span class="text-[10px] font-semibold">Diario</span>
+        </button>
+        <button data-tab="semanas" onclick="switchTab('semanas')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span class="text-[10px] font-semibold">Semanas</span>
+        </button>
+        <button data-tab="progreso" onclick="switchTab('progreso')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span class="text-[10px] font-semibold">Progreso</span>
+        </button>
+        <button data-tab="timer" onclick="switchTab('timer')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="text-[10px] font-semibold">Timer</span>
+        </button>
+        <button data-tab="ajustes" onclick="switchTab('ajustes')" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span class="text-[10px] font-semibold">Ajustes</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <!-- Modal de confirmación para reinicio -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-2xl">
+      <h3 class="text-base font-bold text-slate-900 dark:text-white mb-1.5">¿Reiniciar todo el progreso?</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-5 leading-relaxed">Se borrarán todos los checks completados, horas reales y notas guardadas. Esta acción no se puede deshacer.</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="closeResetModal()" class="py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">Cancelar</button>
+        <button onclick="confirmResetAll()" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATOS EXACTOS DEL PLAN (VERBATIM)
+    // =========================================================================
+    const STUDY_DATA = {"weeks": [{"semana": "S1", "fechas": "4–10 ene", "nucleo": "Bloque I · Tema 1 (1/34)", "apoyo": "Bloque II · Tema 1 (10/34)", "simulacro": "Test 1 y 10"}, {"semana": "S2", "fechas": "11–17 ene", "nucleo": "Bloque I · Tema 2 (2/34)", "apoyo": "Bloque II · Tema 2 (11/34)", "simulacro": "Test 2 y 11 + repaso 1/34"}, {"semana": "S3", "fechas": "18–24 ene", "nucleo": "Bloque I · Tema 3 (3/34)", "apoyo": "Bloque II · Tema 3 (12/34)", "simulacro": "Simulacro Bloque I (1–3/34)"}, {"semana": "S4", "fechas": "25–31 ene", "nucleo": "Bloque I · Tema 6 (6/34)", "apoyo": "Bloque III · Tema 1 (16/34)", "simulacro": "Test 6 y 16 + arrastre Bloque II"}, {"semana": "S5", "fechas": "1–7 feb", "nucleo": "Bloque I · Tema 7 (7/34)", "apoyo": "Bloque III · Tema 2 (17/34)", "simulacro": "Test RGPD (7/34) + 16/34"}, {"semana": "S6", "fechas": "8–14 feb", "nucleo": "Bloque I · Tema 4 (4/34)", "apoyo": "Bloque II · Tema 4 (13/34)", "simulacro": "Test EBEP (4/34, en dos tandas)"}, {"semana": "S7", "fechas": "15–21 feb", "nucleo": "Bloque I · Tema 8 (8/34)", "apoyo": "Bloque IV · Tema 6 (30/34)", "simulacro": "Simulacro Bloque I (4, 6, 7, 8/34)"}, {"semana": "S8", "fechas": "22–28 feb", "nucleo": "Bloque I · Tema 9 (9/34)", "apoyo": "Bloque III · Tema 3 (18/34)", "simulacro": "Test ENS/ENI (9/34) + SQL (18/34)"}, {"semana": "S9", "fechas": "1–7 mar", "nucleo": "Bloque I · Tema 5 (5/34)", "apoyo": "Bloque II · Tema 5 (14/34)", "simulacro": "Cierre Bloque I (1–9/34)"}, {"semana": "S10", "fechas": "8–14 mar", "nucleo": "Bloque IV · Tema 5 (29/34)", "apoyo": "Bloque II · Tema 6 (15/34)", "simulacro": "Cierre Bloque II (10–15/34)"}, {"semana": "S11", "fechas": "15–21 mar", "nucleo": "Bloque IV · Tema 1 (25/34)", "apoyo": "Bloque III · Tema 4 (19/34)", "simulacro": "Test sistemas (25/34) + UML (19/34)"}, {"semana": "S12", "fechas": "22–28 mar", "nucleo": "Bloque IV · Tema 2 (26/34)", "apoyo": "Bloque III · Tema 5 (20/34)", "simulacro": "Simulacro Bloques I–II"}, {"semana": "S13", "fechas": "29 mar–4 abr", "nucleo": "Bloque IV · Tema 7 (31/34)", "apoyo": "Bloque III · Tema 6 (21/34)", "simulacro": "Test OSI/TCP (31/34) + web (21/34)"}, {"semana": "S14", "fechas": "5–11 abr", "nucleo": "Bloque IV · Tema 8 (32/34)", "apoyo": "Bloque III · Tema 7 (22/34)", "simulacro": "Simulacro Bloque III (16–22/34)"}, {"semana": "S15", "fechas": "12–18 abr", "nucleo": "Bloque IV · Tema 9 (33/34)", "apoyo": "Bloque III · Tema 8 (23/34)", "simulacro": "Test VPN (33/34) + accesibilidad (23/34)"}, {"semana": "S16", "fechas": "19–25 abr", "nucleo": "Bloque IV · Tema 3 (27/34)", "apoyo": "Bloque III · Tema 9 (24/34)", "simulacro": "Cierre Bloque III (16–24/34)"}, {"semana": "S17", "fechas": "26 abr–2 may", "nucleo": "Bloque IV · Tema 4 (28/34)", "apoyo": "Bloque IV · Tema 10 (34/34)", "simulacro": "Cierre Bloque IV (34/34)"}], "daily": [{"id": 0, "semana": "S1", "fecha": "4 ene - Lunes", "dificultad": "Baja", "actividad": "Bloque I · Tema 1 (1/34) — 45' lectura y puntos clave (artículos, órganos y plazos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 1, "semana": "S1", "fecha": "5 ene - Martes", "dificultad": "Media", "actividad": "Bloque I · Tema 1 (1/34) — 90' esquema de leyes, competencias y plazos + 30' test del tema", "horasObj": 2.0}, {"id": 2, "semana": "S1", "fecha": "6 ene - Miércoles", "dificultad": "Baja", "actividad": "Bloque II · Tema 1 (10/34) — 45' ficha técnica (arquitectura, hardware y SO) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 3, "semana": "S1", "fecha": "7 ene - Jueves", "dificultad": "Media", "actividad": "Bloque I · Tema 1 (1/34) — 75' estudio activo (artículos clave, mayorías y excepciones) + 45' test literal de ley", "horasObj": 2.0}, {"id": 4, "semana": "S1", "fecha": "8 ene - Viernes", "dificultad": "Media", "actividad": "Bloque II · Tema 1 (10/34) — 75' memorización de conceptos clave y arquitectura + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 5, "semana": "S1", "fecha": "9 ene - Sábado", "dificultad": "Alta", "actividad": "Bloque I · Tema 1 (1/34) — 120' estudio intensivo y supuestos de normativa + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 6, "semana": "S1", "fecha": "10 ene - Domingo", "dificultad": "Media", "actividad": "Test 1 y 10 — 120' test mixto cronometrado (tema nuevo + arrastre) + 60' repaso de dudas", "horasObj": 3.0}, {"id": 7, "semana": "S2", "fecha": "11 ene - Lunes", "dificultad": "Baja", "actividad": "Bloque I · Tema 2 (2/34) — 45' lectura y puntos clave (artículos, órganos y plazos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 8, "semana": "S2", "fecha": "12 ene - Martes", "dificultad": "Media", "actividad": "Bloque I · Tema 2 (2/34) — 90' esquema de leyes, competencias y plazos + 30' test del tema", "horasObj": 2.0}, {"id": 9, "semana": "S2", "fecha": "13 ene - Miércoles", "dificultad": "Baja", "actividad": "Bloque II · Tema 2 (11/34) — 45' ficha técnica (arquitectura, hardware y SO) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 10, "semana": "S2", "fecha": "14 ene - Jueves", "dificultad": "Media", "actividad": "Bloque I · Tema 2 (2/34) — 75' estudio activo (artículos clave, mayorías y excepciones) + 45' test literal de ley", "horasObj": 2.0}, {"id": 11, "semana": "S2", "fecha": "15 ene - Viernes", "dificultad": "Media", "actividad": "Bloque II · Tema 2 (11/34) — 75' memorización de conceptos clave y arquitectura + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 12, "semana": "S2", "fecha": "16 ene - Sábado", "dificultad": "Alta", "actividad": "Bloque I · Tema 2 (2/34) — 120' estudio intensivo y supuestos de normativa + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 13, "semana": "S2", "fecha": "17 ene - Domingo", "dificultad": "Media", "actividad": "Test 2 y 11 + repaso 1/34 — 120' test mixto cronometrado (tema nuevo + arrastre) + 60' repaso de dudas", "horasObj": 3.0}, {"id": 14, "semana": "S3", "fecha": "18 ene - Lunes", "dificultad": "Media", "actividad": "Bloque I · Tema 3 (3/34) — 45' lectura y puntos clave (artículos, órganos y plazos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 15, "semana": "S3", "fecha": "19 ene - Martes", "dificultad": "Alta", "actividad": "Bloque I · Tema 3 (3/34) — 90' esquema de leyes, competencias y plazos + 30' test del tema", "horasObj": 2.0}, {"id": 16, "semana": "S3", "fecha": "20 ene - Miércoles", "dificultad": "Baja", "actividad": "Bloque II · Tema 3 (12/34) — 45' ficha técnica (arquitectura, hardware y SO) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 17, "semana": "S3", "fecha": "21 ene - Jueves", "dificultad": "Alta", "actividad": "Bloque I · Tema 3 (3/34) — 75' estudio activo (artículos clave, mayorías y excepciones) + 45' test literal de ley", "horasObj": 2.0}, {"id": 18, "semana": "S3", "fecha": "22 ene - Viernes", "dificultad": "Media", "actividad": "Bloque II · Tema 3 (12/34) — 75' memorización de conceptos clave y arquitectura + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 19, "semana": "S3", "fecha": "23 ene - Sábado", "dificultad": "Alta", "actividad": "Bloque I · Tema 3 (3/34) — 120' estudio intensivo y supuestos de normativa + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 20, "semana": "S3", "fecha": "24 ene - Domingo", "dificultad": "Alta", "actividad": "Simulacro Bloque I (1–3/34) — 135' simulacro cronometrado de cierre de bloque + 45' repaso de puntos débiles", "horasObj": 3.0}, {"id": 21, "semana": "S4", "fecha": "25 ene - Lunes", "dificultad": "Baja", "actividad": "Bloque I · Tema 6 (6/34) — 45' lectura y puntos clave (artículos, órganos y plazos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 22, "semana": "S4", "fecha": "26 ene - Martes", "dificultad": "Media", "actividad": "Bloque I · Tema 6 (6/34) — 90' esquema de leyes, competencias y plazos + 30' test del tema", "horasObj": 2.0}, {"id": 23, "semana": "S4", "fecha": "27 ene - Miércoles", "dificultad": "Baja", "actividad": "Bloque III · Tema 1 (16/34) — 45' esquema visual y práctica (SQL/UML/WCAG/Web) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 24, "semana": "S4", "fecha": "28 ene - Jueves", "dificultad": "Media", "actividad": "Bloque I · Tema 6 (6/34) — 75' estudio activo (artículos clave, mayorías y excepciones) + 45' test literal de ley", "horasObj": 2.0}, {"id": 25, "semana": "S4", "fecha": "29 ene - Viernes", "dificultad": "Media", "actividad": "Bloque III · Tema 1 (16/34) — 75' práctica guiada (ejercicios SQL/UML/WCAG/Web) + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 26, "semana": "S4", "fecha": "30 ene - Sábado", "dificultad": "Media", "actividad": "Bloque I · Tema 6 (6/34) — 120' estudio intensivo y supuestos de normativa + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 27, "semana": "S4", "fecha": "31 ene - Domingo", "dificultad": "Media", "actividad": "Test 6 y 16 + arrastre Bloque II — 120' test mixto cronometrado (tema nuevo + arrastre) + 60' repaso de dudas", "horasObj": 3.0}, {"id": 28, "semana": "S5", "fecha": "1 feb - Lunes", "dificultad": "Media", "actividad": "Bloque I · Tema 7 (7/34) — 45' lectura y puntos clave (artículos, órganos y plazos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 29, "semana": "S5", "fecha": "2 feb - Martes", "dificultad": "Alta", "actividad": "Bloque I · Tema 7 (7/34) — 90' esquema de leyes, competencias y plazos + 30' test del tema", "horasObj": 2.0}, {"id": 30, "semana": "S5", "fecha": "3 feb - Miércoles", "dificultad": "Media", "actividad": "Bloque III · Tema 2 (17/34) — 45' esquema visual y práctica (SQL/UML/WCAG/Web) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 31, "semana": "S5", "fecha": "4 feb - Jueves", "dificultad": "Alta", "actividad": "Bloque I · Tema 7 (7/34) — 75' estudio activo (artículos clave, mayorías y excepciones) + 45' test literal de ley", "horasObj": 2.0}, {"id": 32, "semana": "S5", "fecha": "5 feb - Viernes", "dificultad": "Media", "actividad": "Bloque III · Tema 2 (17/34) — 75' práctica guiada (ejercicios SQL/UML/WCAG/Web) + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 33, "semana": "S5", "fecha": "6 feb - Sábado", "dificultad": "Alta", "actividad": "Bloque I · Tema 7 (7/34) — 120' estudio intensivo y supuestos de normativa + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 34, "semana": "S5", "fecha": "7 feb - Domingo", "dificultad": "Alta", "actividad": "Test RGPD (7/34) + 16/34 — 120' test mixto cronometrado (tema nuevo + arrastre) + 60' repaso de dudas", "horasObj": 3.0}, {"id": 35, "semana": "S6", "fecha": "8 feb - Lunes", "dificultad": "Media", "actividad": "Bloque I · Tema 4 (4/34) — 45' lectura y puntos clave (artículos, órganos y plazos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 36, "semana": "S6", "fecha": "9 feb - Martes", "dificultad": "Alta", "actividad": "Bloque I · Tema 4 (4/34) — 90' esquema de leyes, competencias y plazos + 30' test del tema", "horasObj": 2.0}, {"id": 37, "semana": "S6", "fecha": "10 feb - Miércoles", "dificultad": "Baja", "actividad": "Bloque II · Tema 4 (13/34) — 45' ficha técnica (arquitectura, hardware y SO) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 38, "semana": "S6", "fecha": "11 feb - Jueves", "dificultad": "Alta", "actividad": "Bloque I · Tema 4 (4/34) — 75' estudio activo (artículos clave, mayorías y excepciones) + 45' test literal de ley", "horasObj": 2.0}, {"id": 39, "semana": "S6", "fecha": "12 feb - Viernes", "dificultad": "Media", "actividad": "Bloque II · Tema 4 (13/34) — 75' memorización de conceptos clave y arquitectura + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 40, "semana": "S6", "fecha": "13 feb - Sábado", "dificultad": "Alta", "actividad": "Bloque I · Tema 4 (4/34) — 120' estudio intensivo y supuestos de normativa + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 41, "semana": "S6", "fecha": "14 feb - Domingo", "dificultad": "Alta", "actividad": "Test EBEP (4/34, en dos tandas) — 120' test mixto cronometrado (tema nuevo + arrastre) + 60' repaso de dudas", "horasObj": 3.0}, {"id": 42, "semana": "S7", "fecha": "15 feb - Lunes", "dificultad": "Baja", "actividad": "Bloque I · Tema 8 (8/34) — 45' lectura y puntos clave (artículos, órganos y plazos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 43, "semana": "S7", "fecha": "16 feb - Martes", "dificultad": "Media", "actividad": "Bloque I · Tema 8 (8/34) — 90' esquema de leyes, competencias y plazos + 30' test del tema", "horasObj": 2.0}, {"id": 44, "semana": "S7", "fecha": "17 feb - Miércoles", "dificultad": "Media", "actividad": "Bloque IV · Tema 6 (30/34) — 45' ficha técnica (red, seguridad y normas) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 45, "semana": "S7", "fecha": "18 feb - Jueves", "dificultad": "Media", "actividad": "Bloque I · Tema 8 (8/34) — 75' estudio activo (artículos clave, mayorías y excepciones) + 45' test literal de ley", "horasObj": 2.0}, {"id": 46, "semana": "S7", "fecha": "19 feb - Viernes", "dificultad": "Alta", "actividad": "Bloque IV · Tema 6 (30/34) — 75' memorización de protocolos, puertos y normas + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 47, "semana": "S7", "fecha": "20 feb - Sábado", "dificultad": "Media", "actividad": "Bloque I · Tema 8 (8/34) — 120' estudio intensivo y supuestos de normativa + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 48, "semana": "S7", "fecha": "21 feb - Domingo", "dificultad": "Alta", "actividad": "Simulacro Bloque I (4, 6, 7, 8/34) — 135' simulacro cronometrado de cierre de bloque + 45' repaso de puntos débiles", "horasObj": 3.0}, {"id": 49, "semana": "S8", "fecha": "22 feb - Lunes", "dificultad": "Media", "actividad": "Bloque I · Tema 9 (9/34) — 45' lectura y puntos clave (artículos, órganos y plazos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 50, "semana": "S8", "fecha": "23 feb - Martes", "dificultad": "Alta", "actividad": "Bloque I · Tema 9 (9/34) — 90' esquema de leyes, competencias y plazos + 30' test del tema", "horasObj": 2.0}, {"id": 51, "semana": "S8", "fecha": "24 feb - Miércoles", "dificultad": "Media", "actividad": "Bloque III · Tema 3 (18/34) — 45' esquema visual y práctica (SQL/UML/WCAG/Web) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 52, "semana": "S8", "fecha": "25 feb - Jueves", "dificultad": "Alta", "actividad": "Bloque I · Tema 9 (9/34) — 75' estudio activo (artículos clave, mayorías y excepciones) + 45' test literal de ley", "horasObj": 2.0}, {"id": 53, "semana": "S8", "fecha": "26 feb - Viernes", "dificultad": "Alta", "actividad": "Bloque III · Tema 3 (18/34) — 75' práctica guiada (ejercicios SQL/UML/WCAG/Web) + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 54, "semana": "S8", "fecha": "27 feb - Sábado", "dificultad": "Alta", "actividad": "Bloque I · Tema 9 (9/34) — 120' estudio intensivo y supuestos de normativa + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 55, "semana": "S8", "fecha": "28 feb - Domingo", "dificultad": "Alta", "actividad": "Test ENS/ENI (9/34) + SQL (18/34) — 120' test mixto cronometrado (tema nuevo + arrastre) + 60' repaso de dudas", "horasObj": 3.0}, {"id": 56, "semana": "S9", "fecha": "1 mar - Lunes", "dificultad": "Media", "actividad": "Bloque I · Tema 5 (5/34) — 45' lectura y puntos clave (artículos, órganos y plazos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 57, "semana": "S9", "fecha": "2 mar - Martes", "dificultad": "Alta", "actividad": "Bloque I · Tema 5 (5/34) — 90' esquema de leyes, competencias y plazos + 30' test del tema", "horasObj": 2.0}, {"id": 58, "semana": "S9", "fecha": "3 mar - Miércoles", "dificultad": "Media", "actividad": "Bloque II · Tema 5 (14/34) — 45' ficha técnica (arquitectura, hardware y SO) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 59, "semana": "S9", "fecha": "4 mar - Jueves", "dificultad": "Alta", "actividad": "Bloque I · Tema 5 (5/34) — 75' estudio activo (artículos clave, mayorías y excepciones) + 45' test literal de ley", "horasObj": 2.0}, {"id": 60, "semana": "S9", "fecha": "5 mar - Viernes", "dificultad": "Media", "actividad": "Bloque II · Tema 5 (14/34) — 75' memorización de conceptos clave y arquitectura + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 61, "semana": "S9", "fecha": "6 mar - Sábado", "dificultad": "Alta", "actividad": "Bloque I · Tema 5 (5/34) — 120' estudio intensivo y supuestos de normativa + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 62, "semana": "S9", "fecha": "7 mar - Domingo", "dificultad": "Alta", "actividad": "Cierre Bloque I (1–9/34) — 135' simulacro cronometrado de cierre de bloque + 45' repaso de puntos débiles", "horasObj": 3.0}, {"id": 63, "semana": "S10", "fecha": "8 mar - Lunes", "dificultad": "Media", "actividad": "Bloque IV · Tema 5 (29/34) — 45' lectura técnica y esquema (arquitectura y protocolos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 64, "semana": "S10", "fecha": "9 mar - Martes", "dificultad": "Media", "actividad": "Bloque IV · Tema 5 (29/34) — 90' tabla de protocolos, puertos y comandos + 30' test del tema", "horasObj": 2.0}, {"id": 65, "semana": "S10", "fecha": "10 mar - Miércoles", "dificultad": "Media", "actividad": "Bloque II · Tema 6 (15/34) — 45' ficha técnica (arquitectura, hardware y SO) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 66, "semana": "S10", "fecha": "11 mar - Jueves", "dificultad": "Alta", "actividad": "Bloque IV · Tema 5 (29/34) — 75' profundización en arquitectura y casos reales + 45' test técnico", "horasObj": 2.0}, {"id": 67, "semana": "S10", "fecha": "12 mar - Viernes", "dificultad": "Media", "actividad": "Bloque II · Tema 6 (15/34) — 75' memorización de conceptos clave y arquitectura + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 68, "semana": "S10", "fecha": "13 mar - Sábado", "dificultad": "Alta", "actividad": "Bloque IV · Tema 5 (29/34) — 120' estudio intensivo y supuestos técnicos de red/sistemas + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 69, "semana": "S10", "fecha": "14 mar - Domingo", "dificultad": "Alta", "actividad": "Cierre Bloque II (10–15/34) — 135' simulacro cronometrado de cierre de bloque + 45' repaso de puntos débiles", "horasObj": 3.0}, {"id": 70, "semana": "S11", "fecha": "15 mar - Lunes", "dificultad": "Media", "actividad": "Bloque IV · Tema 1 (25/34) — 45' lectura técnica y esquema (arquitectura y protocolos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 71, "semana": "S11", "fecha": "16 mar - Martes", "dificultad": "Alta", "actividad": "Bloque IV · Tema 1 (25/34) — 90' tabla de protocolos, puertos y comandos + 30' test del tema", "horasObj": 2.0}, {"id": 72, "semana": "S11", "fecha": "17 mar - Miércoles", "dificultad": "Media", "actividad": "Bloque III · Tema 4 (19/34) — 45' esquema visual y práctica (SQL/UML/WCAG/Web) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 73, "semana": "S11", "fecha": "18 mar - Jueves", "dificultad": "Alta", "actividad": "Bloque IV · Tema 1 (25/34) — 75' profundización en arquitectura y casos reales + 45' test técnico", "horasObj": 2.0}, {"id": 74, "semana": "S11", "fecha": "19 mar - Viernes", "dificultad": "Alta", "actividad": "Bloque III · Tema 4 (19/34) — 75' práctica guiada (ejercicios SQL/UML/WCAG/Web) + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 75, "semana": "S11", "fecha": "20 mar - Sábado", "dificultad": "Alta", "actividad": "Bloque IV · Tema 1 (25/34) — 120' estudio intensivo y supuestos técnicos de red/sistemas + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 76, "semana": "S11", "fecha": "21 mar - Domingo", "dificultad": "Media", "actividad": "Test sistemas (25/34) + UML (19/34) — 120' test mixto cronometrado (tema nuevo + arrastre) + 60' repaso de dudas", "horasObj": 3.0}, {"id": 77, "semana": "S12", "fecha": "22 mar - Lunes", "dificultad": "Media", "actividad": "Bloque IV · Tema 2 (26/34) — 45' lectura técnica y esquema (arquitectura y protocolos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 78, "semana": "S12", "fecha": "23 mar - Martes", "dificultad": "Media", "actividad": "Bloque IV · Tema 2 (26/34) — 90' tabla de protocolos, puertos y comandos + 30' test del tema", "horasObj": 2.0}, {"id": 79, "semana": "S12", "fecha": "24 mar - Miércoles", "dificultad": "Media", "actividad": "Bloque III · Tema 5 (20/34) — 45' esquema visual y práctica (SQL/UML/WCAG/Web) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 80, "semana": "S12", "fecha": "25 mar - Jueves", "dificultad": "Alta", "actividad": "Bloque IV · Tema 2 (26/34) — 75' profundización en arquitectura y casos reales + 45' test técnico", "horasObj": 2.0}, {"id": 81, "semana": "S12", "fecha": "26 mar - Viernes", "dificultad": "Alta", "actividad": "Bloque III · Tema 5 (20/34) — 75' práctica guiada (ejercicios SQL/UML/WCAG/Web) + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 82, "semana": "S12", "fecha": "27 mar - Sábado", "dificultad": "Alta", "actividad": "Bloque IV · Tema 2 (26/34) — 120' estudio intensivo y supuestos técnicos de red/sistemas + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 83, "semana": "S12", "fecha": "28 mar - Domingo", "dificultad": "Alta", "actividad": "Simulacro Bloques I–II — 135' simulacro cronometrado de cierre de bloque + 45' repaso de puntos débiles", "horasObj": 3.0}, {"id": 84, "semana": "S13", "fecha": "29 mar - Lunes", "dificultad": "Media", "actividad": "Bloque IV · Tema 7 (31/34) — 45' lectura técnica y esquema (arquitectura y protocolos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 85, "semana": "S13", "fecha": "30 mar - Martes", "dificultad": "Alta", "actividad": "Bloque IV · Tema 7 (31/34) — 90' tabla de protocolos, puertos y comandos + 30' test del tema", "horasObj": 2.0}, {"id": 86, "semana": "S13", "fecha": "31 mar - Miércoles", "dificultad": "Media", "actividad": "Bloque III · Tema 6 (21/34) — 45' esquema visual y práctica (SQL/UML/WCAG/Web) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 87, "semana": "S13", "fecha": "1 abr - Jueves", "dificultad": "Alta", "actividad": "Bloque IV · Tema 7 (31/34) — 75' profundización en arquitectura y casos reales + 45' test técnico", "horasObj": 2.0}, {"id": 88, "semana": "S13", "fecha": "2 abr - Viernes", "dificultad": "Media", "actividad": "Bloque III · Tema 6 (21/34) — 75' práctica guiada (ejercicios SQL/UML/WCAG/Web) + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 89, "semana": "S13", "fecha": "3 abr - Sábado", "dificultad": "Alta", "actividad": "Bloque IV · Tema 7 (31/34) — 120' estudio intensivo y supuestos técnicos de red/sistemas + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 90, "semana": "S13", "fecha": "4 abr - Domingo", "dificultad": "Alta", "actividad": "Test OSI/TCP (31/34) + web (21/34) — 120' test mixto cronometrado (tema nuevo + arrastre) + 60' repaso de dudas", "horasObj": 3.0}, {"id": 91, "semana": "S14", "fecha": "5 abr - Lunes", "dificultad": "Media", "actividad": "Bloque IV · Tema 8 (32/34) — 45' lectura técnica y esquema (arquitectura y protocolos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 92, "semana": "S14", "fecha": "6 abr - Martes", "dificultad": "Alta", "actividad": "Bloque IV · Tema 8 (32/34) — 90' tabla de protocolos, puertos y comandos + 30' test del tema", "horasObj": 2.0}, {"id": 93, "semana": "S14", "fecha": "7 abr - Miércoles", "dificultad": "Baja", "actividad": "Bloque III · Tema 7 (22/34) — 45' esquema visual y práctica (SQL/UML/WCAG/Web) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 94, "semana": "S14", "fecha": "8 abr - Jueves", "dificultad": "Alta", "actividad": "Bloque IV · Tema 8 (32/34) — 75' profundización en arquitectura y casos reales + 45' test técnico", "horasObj": 2.0}, {"id": 95, "semana": "S14", "fecha": "9 abr - Viernes", "dificultad": "Media", "actividad": "Bloque III · Tema 7 (22/34) — 75' práctica guiada (ejercicios SQL/UML/WCAG/Web) + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 96, "semana": "S14", "fecha": "10 abr - Sábado", "dificultad": "Alta", "actividad": "Bloque IV · Tema 8 (32/34) — 120' estudio intensivo y supuestos técnicos de red/sistemas + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 97, "semana": "S14", "fecha": "11 abr - Domingo", "dificultad": "Media", "actividad": "Simulacro Bloque III (16–22/34) — 135' simulacro cronometrado de cierre de bloque + 45' repaso de puntos débiles", "horasObj": 3.0}, {"id": 98, "semana": "S15", "fecha": "12 abr - Lunes", "dificultad": "Media", "actividad": "Bloque IV · Tema 9 (33/34) — 45' lectura técnica y esquema (arquitectura y protocolos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 99, "semana": "S15", "fecha": "13 abr - Martes", "dificultad": "Alta", "actividad": "Bloque IV · Tema 9 (33/34) — 90' tabla de protocolos, puertos y comandos + 30' test del tema", "horasObj": 2.0}, {"id": 100, "semana": "S15", "fecha": "14 abr - Miércoles", "dificultad": "Baja", "actividad": "Bloque III · Tema 8 (23/34) — 45' esquema visual y práctica (SQL/UML/WCAG/Web) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 101, "semana": "S15", "fecha": "15 abr - Jueves", "dificultad": "Alta", "actividad": "Bloque IV · Tema 9 (33/34) — 75' profundización en arquitectura y casos reales + 45' test técnico", "horasObj": 2.0}, {"id": 102, "semana": "S15", "fecha": "16 abr - Viernes", "dificultad": "Media", "actividad": "Bloque III · Tema 8 (23/34) — 75' práctica guiada (ejercicios SQL/UML/WCAG/Web) + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 103, "semana": "S15", "fecha": "17 abr - Sábado", "dificultad": "Alta", "actividad": "Bloque IV · Tema 9 (33/34) — 120' estudio intensivo y supuestos técnicos de red/sistemas + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 104, "semana": "S15", "fecha": "18 abr - Domingo", "dificultad": "Media", "actividad": "Test VPN (33/34) + accesibilidad (23/34) — 120' test mixto cronometrado (tema nuevo + arrastre) + 60' repaso de dudas", "horasObj": 3.0}, {"id": 105, "semana": "S16", "fecha": "19 abr - Lunes", "dificultad": "Baja", "actividad": "Bloque IV · Tema 3 (27/34) — 45' lectura técnica y esquema (arquitectura y protocolos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 106, "semana": "S16", "fecha": "20 abr - Martes", "dificultad": "Media", "actividad": "Bloque IV · Tema 3 (27/34) — 90' tabla de protocolos, puertos y comandos + 30' test del tema", "horasObj": 2.0}, {"id": 107, "semana": "S16", "fecha": "21 abr - Miércoles", "dificultad": "Media", "actividad": "Bloque III · Tema 9 (24/34) — 45' esquema visual y práctica (SQL/UML/WCAG/Web) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 108, "semana": "S16", "fecha": "22 abr - Jueves", "dificultad": "Media", "actividad": "Bloque IV · Tema 3 (27/34) — 75' profundización en arquitectura y casos reales + 45' test técnico", "horasObj": 2.0}, {"id": 109, "semana": "S16", "fecha": "23 abr - Viernes", "dificultad": "Alta", "actividad": "Bloque III · Tema 9 (24/34) — 75' práctica guiada (ejercicios SQL/UML/WCAG/Web) + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 110, "semana": "S16", "fecha": "24 abr - Sábado", "dificultad": "Alta", "actividad": "Bloque IV · Tema 3 (27/34) — 120' estudio intensivo y supuestos técnicos de red/sistemas + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 111, "semana": "S16", "fecha": "25 abr - Domingo", "dificultad": "Alta", "actividad": "Cierre Bloque III (16–24/34) — 135' simulacro cronometrado de cierre de bloque + 45' repaso de puntos débiles", "horasObj": 3.0}, {"id": 112, "semana": "S17", "fecha": "26 abr - Lunes", "dificultad": "Baja", "actividad": "Bloque IV · Tema 4 (28/34) — 45' lectura técnica y esquema (arquitectura y protocolos) + 45' test de arrastre", "horasObj": 1.5}, {"id": 113, "semana": "S17", "fecha": "27 abr - Martes", "dificultad": "Media", "actividad": "Bloque IV · Tema 4 (28/34) — 90' tabla de protocolos, puertos y comandos + 30' test del tema", "horasObj": 2.0}, {"id": 114, "semana": "S17", "fecha": "28 abr - Miércoles", "dificultad": "Media", "actividad": "Bloque IV · Tema 10 (34/34) — 45' ficha técnica (red, seguridad y normas) + 45' test del tema (25–30 preg.)", "horasObj": 1.5}, {"id": 115, "semana": "S17", "fecha": "29 abr - Jueves", "dificultad": "Media", "actividad": "Bloque IV · Tema 4 (28/34) — 75' profundización en arquitectura y casos reales + 45' test técnico", "horasObj": 2.0}, {"id": 116, "semana": "S17", "fecha": "30 abr - Viernes", "dificultad": "Alta", "actividad": "Bloque IV · Tema 10 (34/34) — 75' memorización de protocolos, puertos y normas + 45' test cronometrado (25–30 preg.)", "horasObj": 2.0}, {"id": 117, "semana": "S17", "fecha": "1 may - Sábado", "dificultad": "Alta", "actividad": "Bloque IV · Tema 4 (28/34) — 120' estudio intensivo y supuestos técnicos de red/sistemas + 60' test acumulado del bloque", "horasObj": 3.0}, {"id": 118, "semana": "S17", "fecha": "2 may - Domingo", "dificultad": "Alta", "actividad": "Cierre Bloque IV (34/34) — 135' simulacro cronometrado de cierre de bloque + 45' repaso de puntos débiles", "horasObj": 3.0}]};
+
+    const WEEKS = STUDY_DATA.weeks;
+    const MONTH_MAP = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
+
+    function parsePlanDate2027(fechaStr) {
+      // Ej: "4 ene - Lunes" -> Date(2027, 0, 4)
+      const m = fechaStr.match(/^(\d{1,2})\s+([a-záéíóú]+)/i);
+      if (!m) return null;
+      const day = parseInt(m[1], 10);
+      const month = MONTH_MAP[m[2].toLowerCase().slice(0, 3)];
+      if (month === undefined) return null;
+      return new Date(2027, month, day);
+    }
+
+    function extractBloque(text) {
+      if (text.includes('Bloque IV')) return 'Bloque IV';
+      if (text.includes('Bloque III')) return 'Bloque III';
+      if (text.includes('Bloque II')) return 'Bloque II';
+      if (text.includes('Bloque I')) return 'Bloque I';
+      return 'Simulacros';
+    }
+
+    const SESSIONS = STUDY_DATA.daily.map(d => ({
+      ...d,
+      dateObj: parsePlanDate2027(d.fecha),
+      bloque: extractBloque(d.actividad)
+    }));
+
+    const PLAN_START = new Date(2027, 0, 4);   // 4 ene 2027
+    const PLAN_END   = new Date(2027, 4, 2);   // 2 may 2027
+
+    // =========================================================================
+    // 2. DETECCIÓN DE LA FECHA REAL DEL CALENDARIO ("HOY")
+    // =========================================================================
+    function getCalendarContext() {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const msPerDay = 86400000;
+
+      // Coincidencia exacta por día y mes (en 2027 o cualquier año como fallback)
+      const matched = SESSIONS.find(s =>
+        s.dateObj &&
+        s.dateObj.getDate() === todayMidnight.getDate() &&
+        s.dateObj.getMonth() === todayMidnight.getMonth()
+      );
+
+      if (todayMidnight < PLAN_START) {
+        const diffDays = Math.ceil((PLAN_START - todayMidnight) / msPerDay);
+        return { mode: 'BEFORE', diffDays, session: SESSIONS[0], week: 'S1' };
+      }
+
+      if (todayMidnight > PLAN_END) {
+        return { mode: 'AFTER', diffDays: 0, session: SESSIONS[SESSIONS.length - 1], week: 'S17' };
+      }
+
+      if (matched) {
+        return { mode: 'DURING', diffDays: 0, session: matched, week: matched.semana };
+      }
+
+      return { mode: 'DURING', diffDays: 0, session: SESSIONS[0], week: 'S1' };
+    }
+
+    const TODAY_CTX = getCalendarContext();
+
+    // =========================================================================
+    // 3. ESTADO Y PERSISTENCIA EN LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'plan_tic_c1_state_v2';
+    const THEME_KEY = 'plan_tic_c1_theme';
+
+    let state = loadState();
+    let currentTab = 'diario';
+    let expandedNotes = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.error('Error cargando localStorage:', e);
+      }
+      return {};
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Error al guardar en el dispositivo');
+      }
+    }
+
+    function getSessionState(id) {
+      return state[id] || { done: false, horasReales: '', notas: '' };
+    }
+
+    function toggleDone(id) {
+      const s = SESSIONS.find(x => x.id === id);
+      const cur = getSessionState(id);
+      const nextDone = !cur.done;
+      state[id] = {
+        ...cur,
+        done: nextDone,
+        horasReales: (nextDone && (cur.horasReales === '' || cur.horasReales === undefined)) ? s.horasObj : cur.horasReales
+      };
+      saveState();
+      renderAll();
+      showToast(nextDone ? `✅ ${s.semana} · ${s.fecha} completada` : `Marcada como pendiente`);
+    }
+
+    function updateHours(id, val) {
+      const cur = getSessionState(id);
+      state[id] = { ...cur, horasReales: val === '' ? '' : parseFloat(val) };
+      saveState();
+      updateGlobalStats();
+      renderSemanas();
+      renderBlocksProgress();
+    }
+
+    function updateNotes(id, val) {
+      const cur = getSessionState(id);
+      state[id] = { ...cur, notas: val };
+      saveState();
+    }
+
+    function toggleNoteBox(id) {
+      expandedNotes[id] = !expandedNotes[id];
+      renderDiario();
+    }
+
+    // =========================================================================
+    // 4. UTILIDADES DE INTERFAZ
+    // =========================================================================
+    function diffBadgeClass(dif) {
+      if (dif === 'Alta') return 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800/60';
+      if (dif === 'Media') return 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800/60';
+      return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2200);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('meta-theme-color').setAttribute('content', '#0f172a');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('meta-theme-color').setAttribute('content', '#4f46e5');
+      }
+    }
+
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      document.getElementById('meta-theme-color').setAttribute('content', isDark ? '#0f172a' : '#4f46e5');
+    });
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ['diario', 'semanas', 'progreso', 'timer', 'ajustes'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.getElementById('fab-today').classList.toggle('hidden', tab !== 'diario');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('text-indigo-600', active);
+        btn.classList.toggle('dark:text-indigo-400', active);
+        btn.classList.toggle('text-slate-500', !active);
+        btn.classList.toggle('dark:text-slate-400', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openWeekInDiario(weekId) {
+      document.getElementById('filter-week').value = weekId;
+      document.getElementById('filter-diff').value = 'ALL';
+      document.getElementById('filter-status').value = 'ALL';
+      document.getElementById('filter-search').value = '';
+      renderDiario();
+      switchTab('diario');
+    }
+
+    function showAllWeeks() {
+      document.getElementById('filter-week').value = 'ALL';
+      renderDiario();
+    }
+
+    function resetFiltersToToday() {
+      jumpToToday();
+    }
+
+    function jumpToToday() {
+      const target = TODAY_CTX.session;
+      document.getElementById('filter-week').value = target.semana;
+      document.getElementById('filter-diff').value = 'ALL';
+      document.getElementById('filter-status').value = 'ALL';
+      document.getElementById('filter-search').value = '';
+      switchTab('diario');
+      renderDiario();
+
+      setTimeout(() => {
+        const el = document.getElementById(`session-card-${target.id}`);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 120);
+    }
+
+    // =========================================================================
+    // 5. RENDERIZADO DE VISTAS
+    // =========================================================================
+    function renderTodayBanner() {
+      const el = document.getElementById('today-banner');
+      if (TODAY_CTX.mode === 'BEFORE') {
+        el.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white p-4 shadow-md flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Preparación · Plan 2027</p>
+              <h2 class="text-sm font-extrabold mt-0.5">Faltan ${TODAY_CTX.diffDays} ${TODAY_CTX.diffDays === 1 ? 'día' : 'días'} para empezar el 4 ene</h2>
+              <p class="text-xs text-indigo-100 mt-0.5">Mostrando Semana S1 · 4 ene - Lunes</p>
+            </div>
+            <div class="text-2xl flex-shrink-0">⏳</div>
+          </div>
+        `;
+      } else if (TODAY_CTX.mode === 'AFTER') {
+        el.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-4 shadow-md flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Ciclo finalizado</p>
+              <h2 class="text-sm font-extrabold mt-0.5">Plan finalizado el 2 may</h2>
+              <p class="text-xs text-emerald-100 mt-0.5">Mostrando cierre S17 · 2 may - Domingo</p>
+            </div>
+            <div class="text-2xl flex-shrink-0">🏁</div>
+          </div>
+        `;
+      } else {
+        const s = TODAY_CTX.session;
+        const st = getSessionState(s.id);
+        el.innerHTML = `
+          <div class="rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white p-4 shadow-md flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-white text-indigo-700">HOY</span>
+                <span class="text-xs font-bold text-indigo-100">${s.semana} · ${s.fecha}</span>
+              </div>
+              <p class="text-xs text-white/95 mt-1 truncate">${escapeHtml(s.actividad)}</p>
+            </div>
+            <button onclick="toggleDone(${s.id})" class="flex-shrink-0 px-3 py-2 rounded-xl text-xs font-bold ${st.done ? 'bg-emerald-400 text-slate-900' : 'bg-white text-indigo-700'} active:scale-95 transition">
+              ${st.done ? '✓ Hecha' : 'Marcar'}
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function updateGlobalStats() {
+      let doneCount = 0;
+      let studiedHours = 0;
+
+      SESSIONS.forEach(s => {
+        const st = getSessionState(s.id);
+        if (st.done) doneCount++;
+        const h = parseFloat(st.horasReales);
+        if (!isNaN(h) && h > 0) studiedHours += h;
+        else if (st.done) studiedHours += s.horasObj;
+      });
+
+      const pct = Math.round((doneCount / SESSIONS.length) * 100);
+      document.getElementById('global-pct').textContent = pct;
+      document.getElementById('header-progress-pill').textContent = `${pct}%`;
+      document.getElementById('global-done').textContent = doneCount;
+      document.getElementById('global-bar').style.width = `${pct}%`;
+      document.getElementById('global-hours').textContent = studiedHours.toFixed(1);
+      document.getElementById('global-remaining').textContent = `${SESSIONS.length - doneCount} pendientes`;
+      document.getElementById('avg-hours-per-session').textContent = doneCount > 0 ? `${(studiedHours / doneCount).toFixed(1)} h` : '0.0 h';
+    }
+
+    function renderDiario() {
+      const fWeek = document.getElementById('filter-week').value;
+      const fDiff = document.getElementById('filter-diff').value;
+      const fStatus = document.getElementById('filter-status').value;
+      const fSearch = document.getElementById('filter-search').value.trim().toLowerCase();
+
+      const filtered = SESSIONS.filter(s => {
+        if (fWeek !== 'ALL' && s.semana !== fWeek) return false;
+        if (fDiff !== 'ALL' && s.dificultad !== fDiff) return false;
+        const st = getSessionState(s.id);
+        if (fStatus === 'PENDING' && st.done) return false;
+        if (fStatus === 'DONE' && !st.done) return false;
+        if (fSearch) {
+          const hay = `${s.semana} ${s.fecha} ${s.actividad} ${st.notas}`.toLowerCase();
+          if (!hay.includes(fSearch)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('diario-count').textContent = `Mostrando ${filtered.length} de 119 sesiones`;
+
+      if (filtered.length === 0) {
+        document.getElementById('diario-list').innerHTML = `
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            No hay sesiones que coincidan con tus filtros.
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('diario-list').innerHTML = filtered.map(s => {
+        const st = getSessionState(s.id);
+        const isToday = (s.id === TODAY_CTX.session.id && TODAY_CTX.mode === 'DURING');
+        const noteOpen = !!expandedNotes[s.id] || (st.notas && st.notas.length > 0);
+        const borderClass = isToday
+          ? 'border-2 border-indigo-500 dark:border-indigo-400 today-highlight'
+          : (st.done ? 'border border-emerald-200 dark:border-emerald-900/60' : 'border border-slate-200 dark:border-slate-800');
+
+        return `
+          <div id="session-card-${s.id}" class="rounded-2xl bg-white dark:bg-slate-900 ${borderClass} p-4 shadow-sm transition">
+            <div class="flex items-start gap-3">
+              <button onclick="toggleDone(${s.id})" aria-label="Completar sesión" class="mt-0.5 w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center border-2 active:scale-90 transition ${st.done ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm shadow-emerald-500/30' : 'border-slate-300 dark:border-slate-600 hover:border-indigo-500'}">
+                ${st.done ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+              </button>
+
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">${s.semana}</span>
+                    <span class="text-xs font-bold ${st.done ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'}">${s.fecha}</span>
+                    ${isToday ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-600 text-white">HOY</span>' : ''}
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${diffBadgeClass(s.dificultad)}">${s.dificultad}</span>
+                </div>
+
+                <p class="text-xs leading-relaxed mb-3 ${st.done ? 'line-through text-slate-400' : 'text-slate-700 dark:text-slate-300'}">${escapeHtml(s.actividad)}</p>
+
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Obj: <strong>${s.horasObj.toFixed(1)} h</strong></span>
+                    <span class="text-slate-300 dark:text-slate-700">|</span>
+                    <label class="flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+                      Real:
+                      <input type="number" step="0.25" min="0" max="12" placeholder="0.0" value="${st.horasReales}" oninput="updateHours(${s.id}, this.value)" class="w-14 px-1.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                      h
+                    </label>
+                  </div>
+                  <button onclick="toggleNoteBox(${s.id})" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+                    ${noteOpen ? 'Ocultar nota' : '+ Nota'}
+                  </button>
+                </div>
+
+                ${noteOpen ? `
+                  <textarea rows="2" placeholder="Apunta dudas, fallos del test o artículos a repasar..." oninput="updateNotes(${s.id}, this.value)" class="mt-2.5 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none">${escapeHtml(st.notas)}</textarea>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSemanas() {
+      document.getElementById('semanas-list').innerHTML = WEEKS.map(w => {
+        const ws = SESSIONS.filter(s => s.semana === w.semana);
+        const done = ws.filter(s => getSessionState(s.id).done).length;
+        const pct = Math.round((done / ws.length) * 100);
+        const isComplete = done === ws.length;
+        const isCurrentWeek = w.semana === TODAY_CTX.week && TODAY_CTX.mode === 'DURING';
+
+        return `
+          <div onclick="openWeekInDiario('${w.semana}')" class="rounded-2xl bg-white dark:bg-slate-900 border ${isCurrentWeek ? 'border-2 border-indigo-500 dark:border-indigo-400' : (isComplete ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200 dark:border-slate-800')} p-4 shadow-sm cursor-pointer active:scale-[0.99] transition">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${isComplete ? 'bg-emerald-500 text-white' : 'bg-indigo-600 text-white'}">${w.semana}</span>
+                <span class="text-xs font-bold text-slate-900 dark:text-white">${w.fechas}</span>
+                ${isCurrentWeek ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">ACTUAL</span>' : ''}
+              </div>
+              <span class="text-xs font-bold ${isComplete ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300'}">${done}/${ws.length} · ${pct}%</span>
+            </div>
+
+            <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden mb-3">
+              <div class="h-full rounded-full transition-all duration-500 ${isComplete ? 'bg-emerald-500' : 'bg-indigo-600'}" style="width: ${pct}%"></div>
+            </div>
+
+            <div class="space-y-1 text-xs">
+              <p class="text-slate-700 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">Núcleo:</strong> ${escapeHtml(w.nucleo)}</p>
+              <p class="text-slate-700 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">Apoyo:</strong> ${escapeHtml(w.apoyo)}</p>
+              <p class="text-slate-600 dark:text-slate-400"><strong class="text-indigo-600 dark:text-indigo-400">Simulacro:</strong> ${escapeHtml(w.simulacro)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBlocksProgress() {
+      const blocks = ['Bloque I', 'Bloque II', 'Bloque III', 'Bloque IV', 'Simulacros'];
+      document.getElementById('blocks-progress').innerHTML = blocks.map(b => {
+        const list = SESSIONS.filter(s => s.bloque === b);
+        if (list.length === 0) return '';
+        const done = list.filter(s => getSessionState(s.id).done).length;
+        const pct = Math.round((done / list.length) * 100);
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-semibold text-slate-800 dark:text-slate-200">${b}</span>
+              <span class="text-slate-500 dark:text-slate-400 font-medium">${done}/${list.length} (${pct}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
+              <div class="bg-indigo-600 dark:bg-indigo-500 h-full rounded-full transition-all duration-500" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderTodayBanner();
+      updateGlobalStats();
+      renderDiario();
+      renderSemanas();
+      renderBlocksProgress();
+    }
+
+    // =========================================================================
+    // 6. TEMPORIZADOR POMODORO (Web Audio API)
+    // =========================================================================
+    let pomoWorkMin = 25;
+    let pomoSecondsLeft = 25 * 60;
+    let pomoInterval = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updatePomoUI() {
+      document.getElementById('pomo-display').textContent = formatTime(pomoSecondsLeft);
+      document.getElementById('pomo-mode-badge').textContent = `${pomoWorkMin} min`;
+      document.getElementById('pomo-start').textContent = pomoInterval ? 'Pausar' : 'Iniciar';
+    }
+
+    function setTimerMinutes(min) {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoWorkMin = min;
+      pomoSecondsLeft = min * 60;
+      document.getElementById('pomo-phase-label').textContent = 'Sesión de estudio';
+      updatePomoUI();
+      showToast(`Temporizador fijado en ${min} min`);
+    }
+
+    function applyCustomTimer() {
+      const val = parseInt(document.getElementById('custom-timer-min').value, 10);
+      if (isNaN(val) || val < 1 || val > 240) {
+        showToast('Introduce entre 1 y 240 minutos');
+        return;
+      }
+      setTimerMinutes(val);
+    }
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 660;
+        gain.gain.value = 0.16;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 450);
+      } catch (e) {}
+    }
+
+    function togglePomo() {
+      if (pomoInterval) {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+      } else {
+        pomoInterval = setInterval(() => {
+          if (pomoSecondsLeft > 0) {
+            pomoSecondsLeft--;
+          } else {
+            clearInterval(pomoInterval);
+            pomoInterval = null;
+            playBeep();
+            document.getElementById('pomo-phase-label').textContent = '¡Tiempo completado! 🎉';
+            showToast('⏰ ¡Sesión de estudio finalizada!');
+          }
+          updatePomoUI();
+        }, 1000);
+      }
+      updatePomoUI();
+    }
+
+    function resetPomo() {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoSecondsLeft = pomoWorkMin * 60;
+      document.getElementById('pomo-phase-label').textContent = 'Sesión de estudio';
+      updatePomoUI();
+    }
+
+    // =========================================================================
+    // 7. EXPORTAR / IMPORTAR / REINICIAR
+    // =========================================================================
+    function exportData() {
+      const payload = {
+        app: 'Plan TIC del Estado (TAI C1)',
+        exportedAt: new Date().toISOString(),
+        state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `plan_tic_c1_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON descargado');
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const nextState = parsed.state || parsed;
+          if (typeof nextState !== 'object' || Array.isArray(nextState)) throw new Error();
+          state = nextState;
+          saveState();
+          renderAll();
+          showToast('✅ Progreso importado con éxito');
+        } catch (err) {
+          showToast('Archivo JSON no válido');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+      document.getElementById('reset-modal').classList.add('flex');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+      document.getElementById('reset-modal').classList.remove('flex');
+    }
+
+    function confirmResetAll() {
+      state = {};
+      saveState();
+      closeResetModal();
+      renderAll();
+      showToast('Datos reiniciados');
+    }
+
+    // =========================================================================
+    // 8. INICIALIZACIÓN
+    // =========================================================================
+    (function init() {
+      initTheme();
+
+      // Poblar selector de semanas en Diario
+      const weekSelect = document.getElementById('filter-week');
+      WEEKS.forEach(w => {
+        const opt = document.createElement('option');
+        opt.value = w.semana;
+        opt.textContent = `${w.semana} (${w.fechas})`;
+        weekSelect.appendChild(opt);
+      });
+
+      // Posicionar automáticamente en la semana del día real
+      weekSelect.value = TODAY_CTX.week;
+
+      // Listeners de filtros
+      ['filter-week', 'filter-diff', 'filter-status'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderDiario);
+      });
+      document.getElementById('filter-search').addEventListener('input', renderDiario);
+
+      updatePomoUI();
+      renderAll();
+
+      // Scroll suave automático a la tarjeta de hoy
+      setTimeout(() => {
+        const el = document.getElementById(`session-card-${TODAY_CTX.session.id}`);
+        if (el && currentTab === 'diario') {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 200);
+    })();
+  </script>
+</body>
+</html>
